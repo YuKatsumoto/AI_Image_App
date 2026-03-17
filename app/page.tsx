@@ -170,6 +170,7 @@ export default function Home() {
             <div className="imageGrid">
               {generatedImages.map((url, index) => (
                 <article className="imageCard" key={`${url}-${index}`}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={url} alt={`Generated ${index + 1}`} />
                   <a href={url} download={`generated-${index + 1}.png`}>
                     ダウンロード
@@ -199,11 +200,10 @@ export default function Home() {
                   {item.status === "success" ? (
                     <div className="historyThumbs">
                       {item.imageUrls.slice(0, 4).map((url, index) => (
-                        <img
-                          key={`${item.id}-thumb-${index}`}
-                          src={url}
-                          alt={`history-${index + 1}`}
-                        />
+                        <div key={`${item.id}-thumb-${index}`}>
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img src={url} alt={`history-${index + 1}`} />
+                        </div>
                       ))}
                     </div>
                   ) : null}
