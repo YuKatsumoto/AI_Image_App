@@ -1,7 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
 
+import {
+  saveFailedGeneration,
+  saveSuccessfulGeneration,
+} from "@/lib/generation-store";
 import { generateImages } from "@/lib/image-provider";
-import { prisma } from "@/lib/prisma";
 import { checkRateLimit } from "@/lib/rate-limit";
 import { generateImageSchema } from "@/lib/validation";
 
@@ -54,15 +57,7 @@ export async function POST(request: NextRequest) {
   const input = validated.data;
   try {
     const images = await generateImages(input);
-    const record = await prisma.generation.create({
-      data: {
-        prompt: input.prompt,
-        size: input.size,
-        count: input.count,
-        imageUrls: images,
-        status: "success",
-      },
-    });
+    const record = await saveSuccessfulGeneration(input, images);
 
     return NextResponse.json({
       id: record.id,
@@ -72,16 +67,7 @@ export async function POST(request: NextRequest) {
     const errorMessage =
       error instanceof Error ? error.message : "画像生成に失敗しました。";
 
-    const failedRecord = await prisma.generation.create({
-      data: {
-        prompt: input.prompt,
-        size: input.size,
-        count: input.count,
-        imageUrls: [],
-        status: "failed",
-        errorMessage,
-      },
-    });
+    const failedRecord = await saveFailedGeneration(input, errorMessage);
 
     return NextResponse.json(
       {

@@ -47,3 +47,20 @@ npm run dev
 ```
 
 ブラウザで `http://localhost:3000` を開いて動作確認できます。
+
+## Web公開（Vercel）
+
+このアプリはそのまま Vercel にデプロイできます。
+
+1. GitHub リポジトリを Vercel に接続
+2. Environment Variables に以下を設定
+   - `OPENAI_API_KEY`
+   - `OPENAI_IMAGE_MODEL` (任意、通常は `gpt-image-1`)
+   - `DATABASE_URL`（任意）
+
+### DATABASE_URL について
+
+- ローカル開発: `file:./dev.db`
+- Web公開（サーバレス）: DB未設定でもアプリは動作します（履歴はメモリ保存になり、再起動で消えます）
+
+履歴を永続化したい場合は、PostgreSQL などの外部DBへ切り替える構成を推奨します。
